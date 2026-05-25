@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "878478047145",
+    "project_id": "movie-hub-b91b4",
+    "storage_bucket": "movie-hub-b91b4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878478047145:android:785dfbb3eafa3847b976b8",
+        "android_client_info": {
+          "package_name": "com.example.movie_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDw7-RTHYIFWWrJYUrHqF-UzTOs-ZtnXcY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878478047145:android:48dee591bc02c0fab976b8",
+        "android_client_info": {
+          "package_name": "com.example.watchly_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDw7-RTHYIFWWrJYUrHqF-UzTOs-ZtnXcY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:878478047145:android:1538cb7372d9972fb976b8",
+        "android_client_info": {
+          "package_name": "com.moviehub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDw7-RTHYIFWWrJYUrHqF-UzTOs-ZtnXcY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
