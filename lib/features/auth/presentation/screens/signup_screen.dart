@@ -56,11 +56,30 @@ class _SignupScreenState extends State<SignupScreen> {
         arguments: !profileSaved,
       );
     } on FirebaseAuthException catch (error) {
-      _showSnackBar(error.message ?? 'Signup failed.');
+      _showSnackBar(_messageForError(error));
+    } catch (error) {
+      _showSnackBar('An unexpected error occurred. Please try again.');
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
       }
+    }
+  }
+
+  String _messageForError(FirebaseAuthException error) {
+    switch (error.code) {
+      case 'email-already-in-use':
+        return 'This email is already registered.';
+      case 'invalid-email':
+        return 'Enter a valid email address.';
+      case 'weak-password':
+        return 'Password must be at least 6 characters.';
+      case 'too-many-requests':
+        return 'Too many attempts. Try again later.';
+      case 'network-request-failed':
+        return 'Network error. Check your connection and try again.';
+      default:
+        return error.message ?? 'Signup failed.';
     }
   }
 

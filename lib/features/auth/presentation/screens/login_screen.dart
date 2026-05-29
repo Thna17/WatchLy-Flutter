@@ -48,11 +48,34 @@ class _LoginScreenState extends State<LoginScreen> {
         context,
       ).pushNamedAndRemoveUntil(AppRoutes.home, (route) => false);
     } on FirebaseAuthException catch (error) {
-      _showSnackBar(error.message ?? 'Login failed.');
+      _showSnackBar(_messageForError(error));
+    } catch (error) {
+      _showSnackBar('An unexpected error occurred. Please try again.');
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
       }
+    }
+  }
+
+  String _messageForError(FirebaseAuthException error) {
+    switch (error.code) {
+      case 'invalid-email':
+        return 'Enter a valid email address.';
+      case 'user-disabled':
+        return 'This account has been disabled.';
+      case 'user-not-found':
+        return 'No account found with this email.';
+      case 'wrong-password':
+        return 'Incorrect password. Please try again.';
+      case 'invalid-credential':
+        return 'Incorrect email or password.';
+      case 'too-many-requests':
+        return 'Too many attempts. Try again later.';
+      case 'network-request-failed':
+        return 'Network error. Check your connection and try again.';
+      default:
+        return error.message ?? 'Login failed.';
     }
   }
 

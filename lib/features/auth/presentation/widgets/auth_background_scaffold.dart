@@ -51,8 +51,11 @@ class AuthBackgroundScaffold extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const SizedBox(height: 18),
-                      const BrandMark(),
-                      const SizedBox(height: 52),
+                      BrandMark(
+                      width: 200,
+                      height: 150,
+                    ),
+                      const SizedBox(height: 24),
                       Text(
                         title,
                         style: theme.textTheme.headlineMedium?.copyWith(

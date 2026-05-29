@@ -52,7 +52,7 @@ class _AuthGateLoadingScreen extends StatelessWidget {
                 SizedBox(
                   width: 72,
                   height: 52,
-                  child: FittedBox(child: BrandMark()),
+                  child: FittedBox(child: BrandMark(width: 200, height: 150)),
                 ),
                 SizedBox(height: 20),
                 CircularProgressIndicator(strokeWidth: 2.6),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, this.width = 59, this.height = 43});
+  const BrandMark({super.key, this.width = 200, this.height = 150});
 
   final double width;
   final double height;

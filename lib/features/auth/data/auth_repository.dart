@@ -68,11 +68,29 @@ class AuthRepository {
     required String fullName,
     required String email,
   }) {
+    final username = _buildUsername(fullName, email);
     return _firestore.collection('users').doc(user.uid).set({
       'uid': user.uid,
       'fullName': fullName,
       'email': email,
+      'username': username,
+      'bio': '',
+      'photoUrl': '',
+      'photoPublicId': '',
+      'photoDeleteToken': '',
+      'photoUploadedAtMillis': 0,
       'createdAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
+  }
+
+  String _buildUsername(String fullName, String email) {
+    final source = fullName.trim().isNotEmpty ? fullName : email;
+    final cleaned = source
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+        .replaceAll(RegExp(r'_+'), '_')
+        .replaceAll(RegExp(r'^_|_$'), '');
+    return '@${cleaned.isEmpty ? 'watchly_user' : cleaned}';
   }
 }
